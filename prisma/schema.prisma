@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SavedLocation {
+  id        Int      @id @default(autoincrement())
+  name      String
+  country   String
+  lat       Float
+  lon       Float
+  createdAt DateTime @default(now())
+}
+
+model UserPreference {
+  id              Int    @id @default(autoincrement())
+  temperatureUnit String @default("C")
+  defaultCity     String @default("Jakarta")
+}
